@@ -8,6 +8,12 @@ Immich runs on Kubernetes via the [official Immich Helm chart](https://github.co
 
 ---
 
+## 🗺️ Topology
+
+![immich topology](docs/img/topology.svg)
+
+<sub>Generated from this repo’s `values.yaml`, `Chart.yaml` and `argocd/` manifests. Source: [`docs/img/topology.mmd`](docs/img/topology.mmd). Deployed by Argo CD into namespace `immich`.</sub>
+
 ## Dependencies (have these before deploying)
 
 Deploy or provision the following **before** installing Immich or enabling the ArgoCD application:
