@@ -10,9 +10,13 @@ flowchart LR
   end
   subgraph NS["namespace: immich"]
     direction TB
-    APP["immich<br/>chart 1.0.0"]:::app
-    PVC[("existing PVCs<br/>nextcloud-data")]:::store
-    DYN[("dynamic PVCs")]:::store
+    APP["immich"]:::app
+  end
+  subgraph VOLS["persistent volumes"]
+    direction LR
+    V0[("nextcloud-data")]:::store
+    V1[("cache<br/>10Gi")]:::store
+    V2[("data<br/>1Gi")]:::store
   end
   subgraph SHARED["shared cluster services"]
     direction TB
@@ -21,6 +25,5 @@ flowchart LR
   CHART["Helm chart<br/>expectedbehaviors/immich"]:::dep
   CHART -. "chart source" .-> APP
   HOSTS --> APP
-  APP --> PVC
-  APP --> DYN
+  APP --> VOLS
   APP --> PG
